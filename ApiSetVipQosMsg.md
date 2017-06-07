@@ -13,6 +13,27 @@ set traffic-policy limiter client-up default bandwidth '1000mbit'
 
 commit
 save
+interfaces {
+    ethernet eth1 {
+        address 100.64.15.1/24
+        duplex auto
+        firewall {
+            in {
+                name eth1.in
+            }
+            local {
+                name eth1.local
+            }
+        }
+        smp_affinity auto
+        speed auto
+        traffic-policy {
+            in client-up
+            out client-down
+        }
+    }
+    
+}
 
 traffic-policy {
     limiter client-up {
