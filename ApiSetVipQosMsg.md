@@ -23,7 +23,6 @@
 `save`
 
 interfaces {
-
     ethernet eth1 {
 
         address 100.64.15.1/24
@@ -59,8 +58,6 @@ interfaces {
         }
 
     }
-    
-
 }
 
 traffic-policy {
