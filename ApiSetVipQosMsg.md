@@ -1,6 +1,7 @@
 参考https://help.ubnt.com/hc/en-us/articles/204911404-EdgeRouter-Set-traffic-policies-for-upload-download-and-VoIP
 
 `#ceil burst queue-type 使用默认`
+
 `#class 1-4095`
 `set traffic-policy shaper client-down default bandwidth '100%'`
 `set traffic-policy shaper client-down class 2 bandwidth '1mbit'`
