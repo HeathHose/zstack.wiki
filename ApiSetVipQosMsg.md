@@ -57,47 +57,88 @@ interfaces {
             out client-down
 
         }
+
     }
     
+
 }
 
 traffic-policy {
+
     limiter client-up {
+
         class 1 {
+
             bandwidth 512kbit
+
             burst 1mb
+
             match ADDR {
+
                 ip {
+
                     source {
+
                         address 10.0.3.2/32
+
                     }
+
                 }
+
             }
+
             priority 20
+
         }
+
         default {
+
             bandwidth 1000mbit
+
             burst 15k
+
         }
+
     }
+
     shaper client-down {
+
         bandwidth 1000mbit
+
         class 2 {
+
             bandwidth 1mbit
+
             burst 15k
+
             match ADDR {
+
                 ip {
+
                     destination {
+
                         address 10.0.3.3/32
+
                     }
+
                 }
+
             }
+
             queue-type fair-queue
+
         }
+
         default {
+
             bandwidth 100%
+
             burst 15k
+
             queue-type fair-queue
+
         }
+
     }
+
 }
