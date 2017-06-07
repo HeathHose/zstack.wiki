@@ -3,9 +3,13 @@
 `#ceil burst queue-type 使用默认`
 
 `#class 1-4095`
+
 `set traffic-policy shaper client-down default bandwidth '100%'`
+
 `set traffic-policy shaper client-down class 2 bandwidth '1mbit'`
+
 `set traffic-policy shaper client-down class 3 match ADDR ip destination address '10.0.3.3/32'`
+
 `set interfaces ethernet eth1 traffic-policy out 'client-down'`
 
 `set traffic-policy limiter client-up class 1 bandwidth '512kbit'`
