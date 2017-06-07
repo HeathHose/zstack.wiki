@@ -13,7 +13,9 @@
 `set interfaces ethernet eth1 traffic-policy out 'client-down'`
 
 `set traffic-policy limiter client-up class 1 bandwidth '512kbit'`
+
 `set traffic-policy limiter client-up class 1 match ADDR ip source address '10.0.3.2/32'`
+
 `set traffic-policy limiter client-up default bandwidth '1000mbit'`
 
 commit
